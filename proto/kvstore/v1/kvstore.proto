@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package proto.kvstore.v1;
+
+option go_package = "github.com/anmho/gokey/gen/proto/kvstore/v1;kvstorev1";
+
+// KeyValueStore is a simple key-value store service.
+service KeyValueStoreService {
+  // Get retrieves a value by key.
+  rpc Get(GetRequest) returns (GetResponse);
+  
+  // Set stores a key-value pair.
+  rpc Set(SetRequest) returns (SetResponse);
+  
+  // Delete removes a key from the store.
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  
+  // ListKeys returns all keys in the store.
+  rpc ListKeys(ListKeysRequest) returns (ListKeysResponse);
+}
+
+message GetRequest {
+  string key = 1;
+}
+
+message GetResponse {
+  string value = 1;
+  bool found = 2;
+}
+
+message SetRequest {
+  string key = 1;
+  string value = 2;
+}
+
+message SetResponse {
+  bool success = 1;
+}
+
+message DeleteRequest {
+  string key = 1;
+}
+
+message DeleteResponse {
+  bool success = 1;
+  bool found = 2;
+}
+
+message ListKeysRequest {
+  // Optional prefix filter
+  string prefix = 1;
+}
+
+message ListKeysResponse {
+  repeated string keys = 1;
+}
+
+
